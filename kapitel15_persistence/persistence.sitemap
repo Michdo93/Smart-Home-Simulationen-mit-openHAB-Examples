@@ -1,0 +1,12 @@
+// Kapitel 15: Verläufe des virtuellen Hauses als Diagramm
+sitemap persistence label="Verläufe" {
+    Frame label="Wohnzimmer" {
+        Text  item=Wohnzimmer_Thermostat_Ist
+        Chart item=Wohnzimmer_Thermostat_Ist period=h refresh=60000
+        Text  item=Wohnzimmer_Raumluft_CO2
+        Chart item=Wohnzimmer_Raumluft_CO2 period=h refresh=60000
+    }
+    Frame label="Auswertung" {
+        Switch item=PS_Auswerten
+    }
+}

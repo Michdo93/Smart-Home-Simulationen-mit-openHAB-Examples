@@ -1,0 +1,15 @@
+// Kapitel 28: das Garagentor als Thing (in die Bridge mqtt:broker:vsh)
+Thing mqtt:topic:vsh:garage_tor "Garagentor" (mqtt:broker:vsh) @ "Garage" [
+    availabilityTopic="vsh/garage_tor/status",
+    payloadAvailable="online", payloadNotAvailable="offline" ] {
+    Channels:
+        Type rollershutter : position "Tor" [
+            stateTopic="vsh/garage_tor/position/state",
+            commandTopic="vsh/garage_tor/position/command",
+            on="UP", off="DOWN", stop="STOP" ]
+        Type string : zustand "Zustand" [
+            stateTopic="vsh/garage_tor/zustand/state" ]
+        Type contact : lichtschranke "Lichtschranke" [
+            stateTopic="vsh/garage_tor/lichtschranke/state",
+            on="unterbrochen", off="frei" ]
+}

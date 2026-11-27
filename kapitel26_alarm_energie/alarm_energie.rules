@@ -1,0 +1,112 @@
+// Kapitel 26: Alarmanlage und Energiemanagement mit den MQTT-Geräten
+
+var Timer verzoegerung = null
+val int EINGANG = 10            // Sekunden Eingangsverzögerung
+
+rule "Alarm: Startwerte"
+when
+    System started
+then
+    if (SZ_Alarm_Modus.state == NULL) SZ_Alarm_Modus.postUpdate("aus")
+    if (SZ_Lastabwurf.state == NULL) SZ_Lastabwurf.postUpdate(OFF)
+end
+
+// ------------------------------------------------- Scharfschalten
+rule "Alarm: scharf schalten"
+when
+    Item SZ_Alarm_Modus changed to "scharf"
+then
+    if (MQ_Wohnzimmer_Fenster_Kontakt.state == OPEN) {
+        SZ_Meldung.postUpdate("Fenster offen - nicht scharf geschaltet")
+        SZ_Alarm_Modus.postUpdate("aus")
+        return
+    }
+    if (MQ_Diele_Schloss.state != ON) MQ_Diele_Schloss.sendCommand(ON)
+    SZ_Meldung.postUpdate("Alarmanlage scharf")
+    logInfo("alarm", "scharf geschaltet")
+end
+
+rule "Alarm: Schloss klemmt beim Scharfschalten"
+when
+    Item MQ_Diele_Schloss_Status changed to "blockiert"
+then
+    if (SZ_Alarm_Modus.state != "scharf") return;
+    SZ_Meldung.postUpdate("Achtung: Haustür nicht verriegelt!")
+    logWarn("alarm", "Haustür nicht verriegelt, Schloss blockiert")
+end
+
+// ------------------------------------------------- Auslösen
+rule "Alarm: Einbruch"
+when
+    Item MQ_Wohnzimmer_Fenster_Kontakt changed to OPEN or
+    Item MQ_Diele_Bewegung changed to ON
+then
+    if (SZ_Alarm_Modus.state != "scharf" || verzoegerung !== null) return;
+    val grund = if (triggeringItemName == "MQ_Diele_Bewegung")
+        "Bewegung Diele" else "Fenster Wohnzimmer"
+    logInfo("alarm", "{}: {} s bis zum Alarm", grund, EINGANG)
+    verzoegerung = createTimer(now.plusSeconds(EINGANG), [ |
+        verzoegerung = null
+        if (SZ_Alarm_Modus.state == "scharf") {
+            SZ_Alarm_Grund.postUpdate(grund)
+            SZ_Alarm_Modus.postUpdate("Alarm")
+        }
+    ])
+end
+
+rule "Alarm: Rauch löst immer aus"
+when
+    Item MQ_Kueche_Rauchalarm changed to ON
+then
+    SZ_Alarm_Grund.postUpdate("Rauch Küche")
+    SZ_Alarm_Modus.postUpdate("Alarm")
+end
+
+rule "Alarm: Alarm!"
+when
+    Item SZ_Alarm_Modus changed to "Alarm"
+then
+    logWarn("alarm", "ALARM: {}", SZ_Alarm_Grund.state)
+    SZ_Meldung.postUpdate("ALARM: " + SZ_Alarm_Grund.state)
+    MQ_Diele_Licht.sendCommand(ON)
+    MQ_Schlafzimmer_Helligkeit.sendCommand(100)
+    MQ_Wohnzimmer_Farbe.sendCommand("0,100,100")      // rot
+    // Rollläden hoch: Fluchtweg bei Rauch, Licht sichtbar bei Einbruch
+    MQ_Wohnzimmer_Rollladen_Position.sendCommand(UP)
+end
+
+rule "Alarm: aus"
+when
+    Item SZ_Alarm_Modus changed to "aus"
+then
+    verzoegerung?.cancel
+    verzoegerung = null
+    SZ_Alarm_Grund.postUpdate("-")
+    logInfo("alarm", "Alarmanlage aus")
+end
+
+// ------------------------------------------------- Energie
+rule "Energie: Waschmaschine fertig"
+when
+    Item MQ_Bad_Waschmaschine_Status changed to "fertig"
+then
+    SZ_Meldung.postUpdate("Waschmaschine ist fertig")
+    logInfo("energie", "Waschmaschine fertig ({})",
+        MQ_Bad_Waschmaschine_Programm.state)
+end
+
+rule "Energie: Lastabwurf"
+when
+    Item MQ_Technik_Leistung changed
+then
+    val watt = (MQ_Technik_Leistung.state as QuantityType<Number>).doubleValue
+    if (watt > 3000 && SZ_Lastabwurf.state != ON) {
+        SZ_Lastabwurf.postUpdate(ON)
+        MQ_Wohnzimmer_Steckdose_Schalter.sendCommand(OFF)
+        logInfo("energie", "{} W: Steckdose abgeschaltet", watt)
+    } else if (watt < 1500 && SZ_Lastabwurf.state == ON) {
+        SZ_Lastabwurf.postUpdate(OFF)
+        MQ_Wohnzimmer_Steckdose_Schalter.sendCommand(ON)
+        logInfo("energie", "{} W: Steckdose wieder an", watt)
+    }
+end

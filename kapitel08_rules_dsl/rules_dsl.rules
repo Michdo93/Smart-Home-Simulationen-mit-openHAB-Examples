@@ -1,0 +1,81 @@
+// Kapitel 8: Geräte mit Regeln in Rules DSL simulieren
+
+// globale Variablen gelten für alle Regeln dieser Datei
+var Timer rollladenTimer = null
+var Timer lichtTimer = null
+val int NACHLAUF = 10      // Sekunden Nachlauf des Lichts nach der Bewegung
+
+// 1. Ein Sensor: die Temperatur schwankt alle 10 Sekunden ein wenig
+rule "Temperatur simulieren"
+when
+    Time cron "0/10 * * * * ?"
+then
+    var double t = 21.0
+    if (RD_Temperatur.state instanceof QuantityType) {
+        t = (RD_Temperatur.state as QuantityType<Number>).doubleValue
+    }
+    t = t + (Math::random - 0.5) * 0.6            // +/- 0,3 Grad
+    t = Math::max(18.0, Math::min(24.0, t))       // im Bereich halten
+    t = Math::round(t * 100) / 100.0             // zwei Nachkommastellen
+    RD_Temperatur.postUpdate(t + " °C")
+end
+
+// 2. Ein Aktor mit Laufzeit: der Rollladen fährt 10 Prozent pro Sekunde
+rule "Rollladen fährt"
+when
+    Item RD_Rollladen received command
+then
+    rollladenTimer?.cancel
+    if (receivedCommand == STOP) {
+        logInfo("rules_dsl", "Rollladen hält bei {} %", RD_Rollladen.state)
+        return
+    }
+    var int ziel = 0
+    if (receivedCommand == DOWN) {
+        ziel = 100
+    } else if (receivedCommand instanceof PercentType) {
+        ziel = receivedCommand.intValue
+    }
+    val int zielWert = ziel
+    logInfo("rules_dsl", "Rollladen fährt nach {} %", zielWert)
+    rollladenTimer = createTimer(now.plusSeconds(1), [ |
+        var int pos = 0
+        if (RD_Rollladen.state instanceof PercentType) {
+            pos = (RD_Rollladen.state as PercentType).intValue
+        }
+        if (pos < zielWert) pos = Math::min(pos + 10, zielWert)
+        if (pos > zielWert) pos = Math::max(pos - 10, zielWert)
+        RD_Rollladen.postUpdate(pos)
+        if (pos != zielWert) {
+            rollladenTimer.reschedule(now.plusSeconds(1))
+        } else {
+            logInfo("rules_dsl", "Rollladen ist angekommen")
+            rollladenTimer = null
+        }
+    ])
+end
+
+// 3. Bewegung schaltet Licht, jede neue Bewegung verlängert den Nachlauf
+rule "Licht bei Bewegung"
+when
+    Item RD_Bewegung changed to ON
+then
+    if (RD_Licht.state != ON) RD_Licht.sendCommand(ON)
+    if (lichtTimer === null) {
+        lichtTimer = createTimer(now.plusSeconds(NACHLAUF), [ |
+            RD_Licht.sendCommand(OFF)
+            lichtTimer = null
+        ])
+    } else {
+        lichtTimer.reschedule(now.plusSeconds(NACHLAUF))
+    }
+end
+
+// 4. Eine Regel für viele Items: welches Fenster wurde geöffnet?
+rule "Fenster geöffnet"
+when
+    Member of gRD_Fenster changed to OPEN
+then
+    logInfo("rules_dsl", "{} wurde geöffnet (vorher {}), Gruppe: {}",
+        triggeringItem.label, previousState, gRD_Fenster.state)
+end

@@ -1,0 +1,30 @@
+// Kapitel 7: Eine Sitemap als Bedienfeld für die Simulation
+sitemap simulation label="Simulation" {
+    Frame label="Geräte" {
+        Switch      item=testSwitch label="Lampe" icon="light"
+        Slider      item=testDimmer label="Dimmer [%d %%]" icon="slider"
+        Colorpicker item=testColor label="Farblampe" icon="colorlight"
+        Switch      item=testRollershutter label="Rollladen [%d %%]"
+                    icon="rollershutter"
+        Default     item=testPlayer label="Musik"
+    }
+    Frame label="Sensoren simulieren" {
+        Switch      item=SM_Fenster_Sim
+                    mappings=[ON="öffnen", OFF="schließen"]
+        Text        item=SM_Fenster
+        Setpoint    item=IT_Temperatur label="Temperatur [%.1f °C]"
+                    icon="temperature" minValue=15 maxValue=30 step=0.5
+        Selection   item=testString label="Status [%s]" icon="text"
+                    mappings=["Hello World"="Hallo", "Abwesend"="Abwesend"]
+    }
+    Frame label="Auswertung" {
+        Text        item=gIT_Raeume label="Mittelwert Räume [%.1f °C]"
+                    icon="temperature"
+        Text        item=testNumber label="Zahl [%.0f]"
+                    valuecolor=[>40="red", <=40="green"]
+        Text        item=testDateTime icon="time"
+                    label="Letzte Aktualisierung [%1$tH:%1$tM]"
+        Text        label="Hinweis: Fenster ist offen" icon="error"
+                    visibility=[SM_Fenster==OPEN]
+    }
+}

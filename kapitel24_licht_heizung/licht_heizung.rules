@@ -1,0 +1,63 @@
+// Kapitel 24: Bewegung und Licht, Fenster und Heizung
+// (für die MQTT-Geräte aus openHAB-Virtual-Smart-Home-MQTT-Devices)
+
+var Timer nachlaufTimer = null
+
+rule "Szenario: Startwerte"
+when
+    System started
+then
+    if (SZ_Dunkel_Unter.state == NULL) SZ_Dunkel_Unter.postUpdate("50 lx")
+    if (SZ_Nachlauf.state == NULL) SZ_Nachlauf.postUpdate("10 s")
+end
+
+// ------------------------------------------------- Bewegung und Licht
+rule "Szenario: Licht bei Bewegung, wenn es dunkel ist"
+when
+    Item MQ_Diele_Bewegung changed to ON
+then
+    nachlaufTimer?.cancel
+    nachlaufTimer = null
+    val hell = MQ_Diele_Helligkeit.state as QuantityType<Number>
+    val grenze = SZ_Dunkel_Unter.state as QuantityType<Number>
+    if (hell < grenze) {
+        logInfo("szenario", "Bewegung bei {}: Licht an", hell)
+        if (MQ_Diele_Licht.state != ON) MQ_Diele_Licht.sendCommand(ON)
+    } else {
+        logInfo("szenario", "Bewegung bei {}: hell genug", hell)
+    }
+end
+
+rule "Szenario: Licht nach der Bewegung aus"
+when
+    Item MQ_Diele_Bewegung changed to OFF
+then
+    if (MQ_Diele_Licht.state != ON) return;
+    val sekunden = (SZ_Nachlauf.state as QuantityType<Number>).intValue
+    nachlaufTimer = createTimer(now.plusSeconds(sekunden), [ |
+        logInfo("szenario", "Nachlauf vorbei: Licht aus")
+        MQ_Diele_Licht.sendCommand(OFF)
+        nachlaufTimer = null
+    ])
+end
+
+// ------------------------------------------------- Fenster und Heizung
+rule "Szenario: Fenster auf, Heizung absenken"
+when
+    Item MQ_Wohnzimmer_Fenster_Kontakt changed to OPEN
+then
+    SZ_Soll_Gemerkt.postUpdate(MQ_Wohnzimmer_Soll.state)
+    logInfo("szenario", "Fenster auf: Soll {} gemerkt, senke auf 12 °C",
+        MQ_Wohnzimmer_Soll.state)
+    MQ_Wohnzimmer_Soll.sendCommand("12 °C")
+end
+
+rule "Szenario: Fenster zu, Heizung zurück"
+when
+    Item MQ_Wohnzimmer_Fenster_Kontakt changed to CLOSED
+then
+    if (!(SZ_Soll_Gemerkt.state instanceof QuantityType)) return;
+    logInfo("szenario", "Fenster zu: Soll zurück auf {}",
+        SZ_Soll_Gemerkt.state)
+    MQ_Wohnzimmer_Soll.sendCommand(SZ_Soll_Gemerkt.state.toString)
+end

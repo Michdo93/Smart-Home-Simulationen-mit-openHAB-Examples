@@ -1,0 +1,7 @@
+// Kapitel 29: der Taster schaltet die LED um - über openHAB
+rule "Flur: Taster schaltet Licht um"
+when
+    Item PI_Flur_Taster changed to ON
+then
+    PI_Flur_Licht.sendCommand(if (PI_Flur_Licht.state == ON) OFF else ON)
+end

@@ -1,0 +1,8 @@
+// Kapitel 6: Ergänzungen zu openhab_static_examples
+// Mengen mit Einheit, ein Call-Item und eine Gruppe mit Funktion
+Number:Temperature IT_Temperatur "Temperatur [%.1f °C]" { unit="°C" }
+Number:Power       IT_Leistung   "Leistung [%.0f W]"    { unit="W" }
+Call               IT_Anruf      "Anruf [%2$s an %1$s]"
+Group:Number:Temperature:AVG gIT_Raeume "Mittelwert [%.1f °C]"
+Number:Temperature IT_Raum1 "Raum 1 [%.1f °C]" (gIT_Raeume)
+Number:Temperature IT_Raum2 "Raum 2 [%.1f °C]" (gIT_Raeume)

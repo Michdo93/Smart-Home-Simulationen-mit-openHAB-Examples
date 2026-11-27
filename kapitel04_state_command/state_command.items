@@ -1,0 +1,4 @@
+// Kapitel 4: State und Command an ungebundenen Items beobachten
+Switch SC_Lampe       "Lampe (autoupdate an)"
+Switch SC_Lampe_Treu  "Lampe (autoupdate aus)"  { autoupdate="false" }
+Number:Temperature SC_Temperatur "Temperatur [%.1f °C]"

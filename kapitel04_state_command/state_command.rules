@@ -1,0 +1,12 @@
+// Kapitel 4: ein "Gerät", das einen Befehl nach einer Sekunde bestätigt
+rule "Lampe bestätigt den Befehl"
+when
+    Item SC_Lampe_Treu received command
+then
+    logInfo("state_command", "Befehl {} erhalten, Lampe schaltet ...",
+        receivedCommand)
+    createTimer(now.plusSeconds(1), [ |
+        SC_Lampe_Treu.postUpdate(receivedCommand.toString)
+        logInfo("state_command", "Lampe meldet State {}", receivedCommand)
+    ])
+end

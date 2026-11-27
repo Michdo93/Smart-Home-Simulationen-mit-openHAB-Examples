@@ -1,0 +1,41 @@
+// Kapitel 9: Design Patterns für Simulationen
+
+// Proxy: Befehle an DP_Licht gehen an das simulierte oder an das echte Gerät
+rule "Proxy Licht: Befehl weitergeben"
+when
+    Item DP_Licht received command
+then
+    if (DP_Simulation.state == ON) {
+        DP_Licht_Sim.sendCommand(receivedCommand)
+    } else {
+        DP_Licht_Echt.sendCommand(receivedCommand)
+    }
+end
+
+// Proxy: der State kommt von dem Gerät, das gerade zuständig ist
+rule "Proxy Licht: State übernehmen"
+when
+    Item DP_Licht_Sim received update or
+    Item DP_Licht_Echt received update
+then
+    val quelle =
+        if (DP_Simulation.state == ON) DP_Licht_Sim else DP_Licht_Echt
+    if (triggeringItemName == quelle.name) {
+        DP_Licht.postUpdate(newState)
+    }
+end
+
+// Bedienelemente: der Name verbindet Schalter und Sensor
+rule "Sensor über Bedienelement simulieren"
+when
+    Member of gDP_Bedienung received command
+then
+    val name = triggeringItem.name.replace("_Sim", "")
+    val sensor = gDP_Sensoren.members.findFirst[ i | i.name == name ]
+    if (sensor === null) {
+        logWarn("design_patterns", "Kein Sensor {} gefunden", name)
+        return
+    }
+    sensor.postUpdate(if (receivedCommand == ON) OPEN else CLOSED)
+    logInfo("design_patterns", "{} simuliert", sensor.label)
+end

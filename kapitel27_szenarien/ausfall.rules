@@ -1,0 +1,18 @@
+// Kapitel 27: auf ausgefallene Geräte reagieren
+
+rule "Ausfall: Thermostat nicht erreichbar"
+when
+    Thing "mqtt:topic:vsh:wohnzimmer_thermostat" changed to OFFLINE
+then
+    SZ_Meldung.postUpdate("Thermostat Wohnzimmer nicht erreichbar")
+    logWarn("ausfall", "Thermostat offline, letzter Ist-Wert {}",
+        MQ_Wohnzimmer_Ist.state)
+end
+
+rule "Ausfall: Thermostat wieder da"
+when
+    Thing "mqtt:topic:vsh:wohnzimmer_thermostat" changed to ONLINE
+then
+    SZ_Meldung.postUpdate("Thermostat Wohnzimmer wieder erreichbar")
+    logInfo("ausfall", "Thermostat wieder online")
+end

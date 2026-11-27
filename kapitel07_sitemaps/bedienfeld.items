@@ -1,0 +1,3 @@
+// Kapitel 7: ein Sensor und sein Bedienelement für die Simulation
+Contact SM_Fenster     "Fenster [MAP(de.map):%s]" <window>
+Switch  SM_Fenster_Sim "Fenster simulieren"       <window>

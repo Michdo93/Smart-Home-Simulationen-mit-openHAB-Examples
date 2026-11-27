@@ -1,0 +1,16 @@
+// Kapitel 29: Taster und LED am Raspberry Pi (in die Bridge mqtt:broker:vsh)
+Thing mqtt:topic:vsh:pi_flur_taster "Taster Flur" (mqtt:broker:vsh) [
+    availabilityTopic="vsh/pi_flur_taster/status",
+    payloadAvailable="online", payloadNotAvailable="offline" ] {
+    Channels:
+        Type switch : taster "Taster" [
+            stateTopic="vsh/pi_flur_taster/taster/state" ]
+}
+Thing mqtt:topic:vsh:pi_flur_lampe "Lampe Flur" (mqtt:broker:vsh) [
+    availabilityTopic="vsh/pi_flur_lampe/status",
+    payloadAvailable="online", payloadNotAvailable="offline" ] {
+    Channels:
+        Type switch : power "Licht" [
+            stateTopic="vsh/pi_flur_lampe/power/state",
+            commandTopic="vsh/pi_flur_lampe/power/command" ]
+}

@@ -1,0 +1,22 @@
+// Kapitel 9: Design Patterns für Simulationen
+
+// Expire: ein Bewegungsmelder fällt nach 10 Sekunden von selbst zurück
+Switch DP_Bewegung "Bewegung [%s]" <motion> { expire="10s,state=OFF" }
+
+// Expire als Wächter: meldet der Sensor 20 Sekunden nichts, wird er UNDEF
+Number:Temperature DP_Temperatur "Temperatur [%.1f °C]" <temperature>
+    { unit="°C", expire="20s,state=UNDEF" }
+
+// Proxy: Oberfläche und Regeln kennen nur DP_Licht
+Switch DP_Simulation "Simulation aktiv"  <switch>
+Switch DP_Licht      "Licht"             <light>  { autoupdate="false" }
+Switch DP_Licht_Sim  "Licht (simuliert)" <light>
+Switch DP_Licht_Echt "Licht (Gerät)"     <light>  // hier: { channel="..." }
+
+// Bedienelemente für viele Sensoren: <Sensor>_Sim schaltet <Sensor>
+Group gDP_Sensoren
+Group gDP_Bedienung
+Contact DP_Tuer        "Haustür [%s]"         <door>   (gDP_Sensoren)
+Contact DP_Garage      "Garagentor [%s]"      <garage> (gDP_Sensoren)
+Switch  DP_Tuer_Sim    "Haustür öffnen"       <door>   (gDP_Bedienung)
+Switch  DP_Garage_Sim  "Garagentor öffnen"    <garage> (gDP_Bedienung)

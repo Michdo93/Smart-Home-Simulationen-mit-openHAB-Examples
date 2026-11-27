@@ -1,0 +1,43 @@
+// Kapitel 25: Anwesenheitssimulation mit den MQTT-Lampen
+// Abends alle fünf Minuten: eine zufällige Lampe für 10 bis 40 Minuten an.
+// SZ_Anwesenheit_Takt löst denselben Ablauf von Hand aus, SZ_Zeitraffer
+// lässt eine Minute eine Sekunde dauern (beides zum Testen).
+
+val java.util.List<String> LAMPEN = newArrayList(
+    "MQ_Diele_Licht", "MQ_Schlafzimmer_Helligkeit", "MQ_Wohnzimmer_Farbe")
+val java.util.Map<String, Timer> ausschalten = newHashMap
+
+rule "Anwesenheit: Takt"
+when
+    Time cron "0 0/5 17-22 * * ?" or
+    Item SZ_Anwesenheit_Takt received command ON
+then
+    if (SZ_Abwesend.state != ON) return;
+    if (Math::random < 0.4) {
+        logInfo("anwesenheit", "Takt: diesmal keine Änderung")
+        return
+    }
+    val name = LAMPEN.get((Math::random * LAMPEN.size).intValue)
+    val minuten = 10 + (Math::random * 31).intValue
+    logInfo("anwesenheit", "{} an für {} Minuten", name, minuten)
+    // sendCommand(Name, Befehl) braucht nur den Namen des Items
+    sendCommand(name, if (name == "MQ_Wohnzimmer_Farbe") "35,70,60" else "ON")
+    ausschalten.get(name)?.cancel
+    val sekunden = if (SZ_Zeitraffer.state == ON) minuten else minuten * 60
+    ausschalten.put(name, createTimer(now.plusSeconds(sekunden), [ |
+        logInfo("anwesenheit", "{} wieder aus", name)
+        sendCommand(name, "OFF")
+        ausschalten.remove(name)
+    ]))
+end
+
+rule "Anwesenheit: um 23 Uhr alles aus"
+when
+    Time cron "0 0 23 * * ?" or
+    Item SZ_Abwesend changed to OFF
+then
+    ausschalten.values.forEach[ t | t.cancel ]
+    ausschalten.clear
+    LAMPEN.forEach[ name | sendCommand(name, "OFF") ]
+    logInfo("anwesenheit", "Alle Lampen der Simulation aus")
+end

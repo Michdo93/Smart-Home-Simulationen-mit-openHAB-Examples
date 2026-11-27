@@ -1,0 +1,19 @@
+// Kapitel 7: Der Schalter spielt den Fensterkontakt
+rule "Fensterkontakt simulieren"
+when
+    Item SM_Fenster_Sim received command
+then
+    if (receivedCommand == ON) {
+        SM_Fenster.postUpdate(OPEN)
+    } else {
+        SM_Fenster.postUpdate(CLOSED)
+    }
+end
+
+rule "Fensterkontakt Startwert"
+when
+    System started
+then
+    SM_Fenster.postUpdate(CLOSED)
+    SM_Fenster_Sim.postUpdate(OFF)
+end

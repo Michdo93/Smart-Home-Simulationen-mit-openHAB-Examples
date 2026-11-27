@@ -1,0 +1,3 @@
+paho-mqtt>=2.0
+# nur für kapitel29_echte_hardware/pi_flur.py:
+# gpiozero>=2.0

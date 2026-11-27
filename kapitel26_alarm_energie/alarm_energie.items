@@ -1,0 +1,6 @@
+// Kapitel 26: Alarmanlage und Energiemanagement
+String SZ_Alarm_Modus  "Alarmanlage [%s]" <alarm>
+    { commandDescription=""[options="aus=aus,scharf=scharf"] }
+String SZ_Alarm_Grund  "Auslöser [%s]"    <alarm>
+String SZ_Meldung      "Letzte Meldung [%s]" <text>
+Switch SZ_Lastabwurf   "Lastabwurf aktiv"  <energy>

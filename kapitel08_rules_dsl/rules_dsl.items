@@ -1,0 +1,10 @@
+// Kapitel 8: Items für die Regeln in Rules DSL
+Number:Temperature RD_Temperatur "Temperatur [%.1f °C]" <temperature>
+    { unit="°C" }
+Rollershutter RD_Rollladen "Rollladen [%d %%]" <rollershutter>
+    { autoupdate="false" }
+Switch RD_Bewegung "Bewegung" <motion>
+Switch RD_Licht    "Licht"    <light>
+Group:Contact:OR(OPEN, CLOSED) gRD_Fenster "Fenster [%s]" <window>
+Contact RD_Fenster_Kueche "Fenster Küche [%s]" <window> (gRD_Fenster)
+Contact RD_Fenster_Bad    "Fenster Bad [%s]"    <window> (gRD_Fenster)

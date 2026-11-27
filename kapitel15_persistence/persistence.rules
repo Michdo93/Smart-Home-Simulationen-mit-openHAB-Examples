@@ -1,0 +1,26 @@
+// Kapitel 15: Verläufe des virtuellen Hauses mit Persistence auswerten
+rule "Verlauf auswerten"
+when
+    Item PS_Auswerten received command ON
+then
+    val seit = now.minusMinutes(30)
+    val temp = Wohnzimmer_Thermostat_Ist
+
+    logInfo("persistence", "Temperatur jetzt:           {}", temp.state)
+    logInfo("persistence", "vor 30 Minuten:             {}",
+        temp.persistedState(seit)?.state)
+    logInfo("persistence", "Mittel letzte 30 Min.:      {}",
+        temp.averageSince(seit))
+    logInfo("persistence", "Minimum / Maximum:          {} / {}",
+        temp.minimumSince(seit)?.state, temp.maximumSince(seit)?.state)
+    logInfo("persistence", "geändert seit 30 Min.:      {}",
+        temp.changedSince(seit))
+    logInfo("persistence", "Werte in 30 Min.:           {}",
+        temp.countSince(seit))
+    logInfo("persistence", "Zähler Strom, Zuwachs:      {}",
+        Technik_Smartmeter_Zaehler.deltaSince(seit))
+    logInfo("persistence", "Steckdose zuletzt geändert: {}",
+        Wohnzimmer_Steckdose_Schalter.lastChange)
+
+    PS_Auswerten.postUpdate(OFF)
+end

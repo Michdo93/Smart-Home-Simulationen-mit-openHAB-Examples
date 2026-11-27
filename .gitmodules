@@ -1,0 +1,12 @@
+[submodule "openhab_static_examples"]
+	path = openhab_static_examples
+	url = https://github.com/Michdo93/openhab_static_examples.git
+[submodule "openHAB-Virtual-Smart-Home"]
+	path = openHAB-Virtual-Smart-Home
+	url = https://github.com/Michdo93/openHAB-Virtual-Smart-Home.git
+[submodule "Virtual-Smart-Home-MQTT-Devices"]
+	path = Virtual-Smart-Home-MQTT-Devices
+	url = https://github.com/Michdo93/Virtual-Smart-Home-MQTT-Devices.git
+[submodule "openHAB-Virtual-Smart-Home-MQTT-Devices"]
+	path = openHAB-Virtual-Smart-Home-MQTT-Devices
+	url = https://github.com/Michdo93/openHAB-Virtual-Smart-Home-MQTT-Devices.git

@@ -1,0 +1,4 @@
+// Kapitel 25: Anwesenheitssimulation
+Switch SZ_Abwesend         "Abwesend (Urlaub)"            <presence>
+Switch SZ_Anwesenheit_Takt "Simulation: nächster Takt"    <time>
+Switch SZ_Zeitraffer       "Zeitraffer: 1 Minute = 1 s"   <time>

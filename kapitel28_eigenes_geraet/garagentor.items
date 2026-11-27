@@ -1,0 +1,10 @@
+// Kapitel 28: Items für das Garagentor
+Group MQ_Garage_Tor "Garagentor" ["GarageDoor"]
+Rollershutter MQ_Garage_Tor_Position "Garagentor [%d %%]"
+    (MQ_Garage_Tor) ["Control", "OpenLevel"]
+    { channel="mqtt:topic:vsh:garage_tor:position", autoupdate="false" }
+String MQ_Garage_Tor_Zustand "Zustand [%s]" (MQ_Garage_Tor) ["Status"]
+    { channel="mqtt:topic:vsh:garage_tor:zustand" }
+Contact MQ_Garage_Lichtschranke "Lichtschranke [%s]"
+    (MQ_Garage_Tor) ["Status", "Presence"]
+    { channel="mqtt:topic:vsh:garage_tor:lichtschranke" }

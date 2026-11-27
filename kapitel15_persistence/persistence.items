@@ -1,0 +1,2 @@
+// Kapitel 15: ein Schalter, der die Auswertung auslöst
+Switch PS_Auswerten "Verlauf auswerten" <line>

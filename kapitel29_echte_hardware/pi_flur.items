@@ -1,0 +1,5 @@
+// Kapitel 29: Items für Taster und LED
+Switch PI_Flur_Taster "Taster Flur [%s]"
+    { channel="mqtt:topic:vsh:pi_flur_taster:taster" }
+Switch PI_Flur_Licht  "Licht Flur"
+    { channel="mqtt:topic:vsh:pi_flur_lampe:power", autoupdate="false" }

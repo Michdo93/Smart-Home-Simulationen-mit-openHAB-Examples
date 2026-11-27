@@ -1,0 +1,5 @@
+// Kapitel 24: Hilfs-Items für Licht und Heizung
+Number:Illuminance SZ_Dunkel_Unter "Licht ab [%d lx]" <light> { unit="lx" }
+Number:Time SZ_Nachlauf "Nachlauf [%d s]" <time> { unit="s" }
+Number:Temperature SZ_Soll_Gemerkt "Gemerktes Soll [%.1f °C]" <heating>
+    { unit="°C" }
