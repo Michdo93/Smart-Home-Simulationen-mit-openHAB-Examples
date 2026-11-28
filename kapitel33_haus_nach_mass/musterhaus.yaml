@@ -1,0 +1,23 @@
+# Kapitel 33: ein Haus nach Maß -- eine kleine Wohnung für eine Vorführung
+name: Wohnung Muster
+praefix: muster          # Vorsilbe für Topics, Thing-UIDs und Item-Namen
+broker: localhost
+raeume:
+  - name: Wohnzimmer
+    tag: LivingRoom
+    geraete:
+      - {typ: lampe, id: wz_licht, label: Deckenlicht}
+      - {typ: dimmer, id: wz_stehlampe, label: Stehlampe}
+      - {typ: rollladen, id: wz_rollladen, label: Rollladen}
+      - {typ: temperatursensor, id: wz_klima, label: Raumklima}
+  - name: Küche
+    tag: Kitchen
+    geraete:
+      - {typ: rauchmelder, id: kue_rauch, label: Rauchmelder}
+      - {typ: fensterkontakt, id: kue_fenster, label: Fenster}
+      - {typ: steckdose, id: kue_kaffee, label: Kaffeemaschine}
+  - name: Flur
+    tag: Corridor
+    geraete:
+      - {typ: bewegungsmelder, id: flur_bewegung, label: Bewegungsmelder}
+      - {typ: lampe, id: flur_licht, label: Licht}

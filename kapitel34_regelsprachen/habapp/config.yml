@@ -1,0 +1,15 @@
+# Kapitel 34: minimale HABApp-Konfiguration für die Testinstanz
+# Das Token (beginnt mit "oh.") hier eintragen, nie ins Repository einchecken.
+directories:
+  logging: log
+  rules: rules
+openhab:
+  connection:
+    url: http://localhost:8090
+    user: '<token>'
+    password: ''
+  ping:
+    enabled: false
+mqtt:
+  connection:
+    host: ''

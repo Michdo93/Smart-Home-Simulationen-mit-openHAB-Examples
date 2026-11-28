@@ -1,0 +1,19 @@
+sitemap muster label="Wohnung Muster" {
+    Frame label="Wohnzimmer" {
+        Default item=Muster_Wz_Licht_Power
+        Default item=Muster_Wz_Stehlampe_Helligkeit
+        Default item=Muster_Wz_Rollladen_Position
+        Text item=Muster_Wz_Klima_Temperatur
+        Text item=Muster_Wz_Klima_Feuchte
+    }
+    Frame label="Küche" {
+        Text item=Muster_Kue_Rauch_Alarm
+        Text item=Muster_Kue_Fenster_Zustand
+        Default item=Muster_Kue_Kaffee_Power
+        Text item=Muster_Kue_Kaffee_Leistung
+    }
+    Frame label="Flur" {
+        Text item=Muster_Flur_Bewegung_Bewegung
+        Default item=Muster_Flur_Licht_Power
+    }
+}

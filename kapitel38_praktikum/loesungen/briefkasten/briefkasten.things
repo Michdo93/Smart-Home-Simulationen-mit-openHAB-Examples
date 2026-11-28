@@ -1,0 +1,12 @@
+// Übung 5 (Musterlösung, gruppe1): der Briefkasten am Labor-Broker
+Thing mqtt:topic:gruppe1:briefkasten "Briefkasten" (mqtt:broker:gruppe1) [
+    availabilityTopic="gruppe1/briefkasten/status",
+    payloadAvailable="online", payloadNotAvailable="offline" ] {
+    Channels:
+        Type switch : post "Post" [
+            stateTopic="gruppe1/briefkasten/post/state",
+            on="ja", off="nein" ]
+        Type contact : klappe "Klappe" [
+            stateTopic="gruppe1/briefkasten/klappe/state",
+            transformationPattern="MAP:vsh_fenster.map" ]
+}

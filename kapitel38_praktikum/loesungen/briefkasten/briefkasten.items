@@ -1,0 +1,5 @@
+// Übung 5 (Musterlösung, gruppe1)
+Switch  Gruppe1_Briefkasten_Post   "Post im Briefkasten [%s]" <mail>
+    { channel="mqtt:topic:gruppe1:briefkasten:post" }
+Contact Gruppe1_Briefkasten_Klappe "Einwurfklappe [%s]"
+    { channel="mqtt:topic:gruppe1:briefkasten:klappe" }

@@ -1,0 +1,17 @@
+// Kapitel 30: zwei Regeln für die Vorführung der Wohnung Muster
+rule "Vorführung: Licht bei Bewegung im Flur"
+when
+    Item Muster_Flur_Bewegung_Bewegung changed to ON
+then
+    Muster_Flur_Licht_Power.sendCommand(ON)
+end
+
+rule "Vorführung: Rauchalarm"
+when
+    Item Muster_Kue_Rauch_Alarm changed to ON
+then
+    Muster_Wz_Licht_Power.sendCommand(ON)
+    Muster_Flur_Licht_Power.sendCommand(ON)
+    Muster_Wz_Rollladen_Position.sendCommand(UP)
+    Muster_Kue_Kaffee_Power.sendCommand(OFF)
+end

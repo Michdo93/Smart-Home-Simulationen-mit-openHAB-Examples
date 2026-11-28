@@ -1,0 +1,46 @@
+Group gMuster "Wohnung Muster" ["House"]
+Group gMuster_Wohnzimmer "Wohnzimmer" (gMuster) ["LivingRoom"]
+Group Muster_Wz_Licht "Deckenlicht" (gMuster_Wohnzimmer) ["Lightbulb"]
+Switch Muster_Wz_Licht_Power "Deckenlicht Licht" <light>
+    (Muster_Wz_Licht) ["Switch", "Light"]
+    { channel="mqtt:topic:muster:wz_licht:power" }
+Group Muster_Wz_Stehlampe "Stehlampe" (gMuster_Wohnzimmer) ["Lightbulb"]
+Dimmer Muster_Wz_Stehlampe_Helligkeit "Stehlampe Helligkeit [%d %%]" <slider>
+    (Muster_Wz_Stehlampe) ["Control", "Light"]
+    { channel="mqtt:topic:muster:wz_stehlampe:helligkeit" }
+Group Muster_Wz_Rollladen "Rollladen" (gMuster_Wohnzimmer) ["Blinds"]
+Rollershutter Muster_Wz_Rollladen_Position "Rollladen Position [%d %%]" <rollershutter>
+    (Muster_Wz_Rollladen) ["Control", "OpenLevel"]
+    { channel="mqtt:topic:muster:wz_rollladen:position" }
+Group Muster_Wz_Klima "Raumklima" (gMuster_Wohnzimmer) ["Sensor"]
+Number:Temperature Muster_Wz_Klima_Temperatur "Raumklima Temperatur [%.1f °C]" <temperature>
+    (Muster_Wz_Klima) ["Measurement", "Temperature"]
+    { channel="mqtt:topic:muster:wz_klima:temperatur" }
+Number:Dimensionless Muster_Wz_Klima_Feuchte "Raumklima Feuchte [%d %%]" <humidity>
+    (Muster_Wz_Klima) ["Measurement", "Humidity"]
+    { channel="mqtt:topic:muster:wz_klima:feuchte" }
+Group gMuster_Kueche "Küche" (gMuster) ["Kitchen"]
+Group Muster_Kue_Rauch "Rauchmelder" (gMuster_Kueche) ["SmokeDetector"]
+Switch Muster_Kue_Rauch_Alarm "Rauchmelder Rauchalarm [%s]" <siren>
+    (Muster_Kue_Rauch) ["Alarm", "Smoke"]
+    { channel="mqtt:topic:muster:kue_rauch:alarm" }
+Group Muster_Kue_Fenster "Fenster" (gMuster_Kueche) ["Window"]
+Contact Muster_Kue_Fenster_Zustand "Fenster [%s]" <window>
+    (Muster_Kue_Fenster) ["OpenState"]
+    { channel="mqtt:topic:muster:kue_fenster:zustand" }
+Group Muster_Kue_Kaffee "Kaffeemaschine" (gMuster_Kueche) ["PowerOutlet"]
+Switch Muster_Kue_Kaffee_Power "Kaffeemaschine Schalter" <poweroutlet>
+    (Muster_Kue_Kaffee) ["Switch", "Power"]
+    { channel="mqtt:topic:muster:kue_kaffee:power" }
+Number:Power Muster_Kue_Kaffee_Leistung "Kaffeemaschine Leistung [%.1f W]" <energy>
+    (Muster_Kue_Kaffee) ["Measurement", "Power"]
+    { channel="mqtt:topic:muster:kue_kaffee:leistung" }
+Group gMuster_Flur "Flur" (gMuster) ["Corridor"]
+Group Muster_Flur_Bewegung "Bewegungsmelder" (gMuster_Flur) ["MotionDetector"]
+Switch Muster_Flur_Bewegung_Bewegung "Bewegungsmelder Bewegung [%s]" <motion>
+    (Muster_Flur_Bewegung) ["Status", "Presence"]
+    { channel="mqtt:topic:muster:flur_bewegung:bewegung" }
+Group Muster_Flur_Licht "Licht" (gMuster_Flur) ["Lightbulb"]
+Switch Muster_Flur_Licht_Power "Licht" <light>
+    (Muster_Flur_Licht) ["Switch", "Light"]
+    { channel="mqtt:topic:muster:flur_licht:power" }

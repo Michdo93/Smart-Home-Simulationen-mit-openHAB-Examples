@@ -1,0 +1,28 @@
+# Kapitel 37: Bauform "eine Instanz je Gruppe" -- Vorlage, im Labor dieses
+# Buchs NICHT getestet (keine Docker-Umgebung). Je Gruppe ein openHAB auf
+# eigenem Port; alle teilen sich den Labor-Broker.
+services:
+  openhab-gruppe1:
+    image: openhab/openhab:5.2.3
+    environment:
+      OPENHAB_HTTP_PORT: "8101"
+      OPENHAB_HTTPS_PORT: "8441"
+    network_mode: host
+    volumes:
+      - ./gruppe1/conf:/openhab/conf
+      - ./gruppe1/userdata:/openhab/userdata
+  openhab-gruppe2:
+    image: openhab/openhab:5.2.3
+    environment:
+      OPENHAB_HTTP_PORT: "8102"
+      OPENHAB_HTTPS_PORT: "8442"
+    network_mode: host
+    volumes:
+      - ./gruppe2/conf:/openhab/conf
+      - ./gruppe2/userdata:/openhab/userdata
+  mosquitto:
+    image: eclipse-mosquitto:2
+    network_mode: host
+    volumes:
+      - ./mosquitto-labor.conf:/mosquitto/config/mosquitto.conf
+      - ./labor/mosquitto:/etc/mosquitto/labor

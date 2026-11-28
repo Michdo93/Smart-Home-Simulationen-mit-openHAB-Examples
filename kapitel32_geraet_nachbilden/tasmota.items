@@ -1,0 +1,9 @@
+// Kapitel 32: Items der nachgebildeten Tasmota-Steckdose
+Switch        TA_Steckdose "Steckdose (Tasmota)"
+    { channel="mqtt:topic:vsh:tasmota_wz:power" }
+Number:Power  TA_Leistung  "Leistung [%.1f W]"
+    { channel="mqtt:topic:vsh:tasmota_wz:leistung" }
+Number:Energy TA_Energie   "Energie [%.3f kWh]"
+    { channel="mqtt:topic:vsh:tasmota_wz:energie" }
+Number:ElectricPotential TA_Spannung "Spannung [%d V]"
+    { channel="mqtt:topic:vsh:tasmota_wz:spannung" }

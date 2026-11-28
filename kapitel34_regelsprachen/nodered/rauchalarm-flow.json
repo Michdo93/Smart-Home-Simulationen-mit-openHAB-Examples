@@ -1,0 +1,10 @@
+[
+  {"id": "tab1", "type": "tab", "label": "Rauchalarm (Kapitel 34)"},
+  {"id": "broker", "type": "mqtt-broker", "name": "Simulations-Broker", "broker": "localhost", "port": "1883", "clientid": "nodered-rauchalarm", "protocolVersion": "4", "keepalive": "60", "cleansession": true},
+  {"id": "alarm", "type": "mqtt in", "z": "tab1", "name": "Rauchmelder", "topic": "vsh/kueche_rauchmelder/alarm/state", "qos": "1", "datatype": "utf8", "broker": "broker", "x": 140, "y": 80, "wires": [["nurNeu"]]},
+  {"id": "nurNeu", "type": "rbe", "z": "tab1", "name": "nur Änderungen", "func": "rbe", "gap": "", "start": "", "inout": "out", "septopics": true, "property": "payload", "x": 300, "y": 140, "wires": [["nurAn"]]},
+  {"id": "nurAn", "type": "switch", "z": "tab1", "name": "nur ON", "property": "payload", "propertyType": "msg", "rules": [{"t": "eq", "v": "ON", "vt": "str"}], "checkall": "true", "outputs": 1, "x": 310, "y": 80, "wires": [["anfragen"]]},
+  {"id": "anfragen", "type": "function", "z": "tab1", "name": "REST-Anfragen bauen", "outputs": 1, "x": 500, "y": 80, "func": "const url = env.get('OPENHAB_URL') || 'http://localhost:8090';\nconst kopf = {\n  'Authorization': 'Bearer ' + env.get('OPENHAB_TOKEN'),\n  'Content-Type': 'text/plain'\n};\nconst zeit = new Date().toTimeString().slice(0, 8);\nreturn [[\n  {method: 'POST', url: url + '/rest/items/MQ_Diele_Licht',\n   headers: kopf, payload: 'ON'},\n  {method: 'PUT', url: url + '/rest/items/RS_Meldung_NodeRED/state',\n   headers: kopf, payload: 'Rauchalarm um ' + zeit}\n]];", "wires": [["rest"]]},
+  {"id": "rest", "type": "http request", "z": "tab1", "name": "openHAB REST", "method": "use", "ret": "txt", "url": "", "x": 700, "y": 80, "wires": [["antwort"]]},
+  {"id": "antwort", "type": "debug", "z": "tab1", "name": "Antwort", "active": true, "console": true, "complete": "statusCode", "targetType": "msg", "x": 870, "y": 80, "wires": []}
+]

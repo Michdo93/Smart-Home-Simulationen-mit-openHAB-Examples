@@ -1,8 +1,8 @@
 # Smart Home Simulationen mit openHAB – Beispiele
 
 Begleit-Repository zum Buch *Smart Home Simulationen mit openHAB – Geräte,
-Regeln und ganze Häuser simulieren, ohne Hardware, mit Rules DSL, MQTT und
-Python*. Alle Konfigurationen sind Textdateien, alle Regeln in Rules DSL,
+Häuser und ganze Labore simulieren, für Entwicklung, Lehre und
+Kundenprojekte, ganz ohne Hardware*. Alle Konfigurationen sind Textdateien;
 getestet mit openHAB 5.2.3, Mosquitto 2.0.18 und Python 3.13.
 
 ## Klonen
@@ -36,6 +36,14 @@ git clone --recurse-submodules https://github.com/Michdo93/Smart-Home-Simulation
 | `kapitel27_szenarien` | Prüfprogramm für Szenarien, Reaktion auf Geräteausfall |
 | `kapitel28_eigenes_geraet` | eigenes Gerät: Garagentor mit Lichtschranke |
 | `kapitel29_echte_hardware` | Raspberry Pi mit gpiozero, ESP32 mit MicroPython |
+| `kapitel30_vorfuehrung` | Regeln und Drehbuch für eine Vorführung beim Kunden |
+| `kapitel32_geraet_nachbilden` | Nachbau einer Steckdose mit Tasmota-Firmware |
+| `kapitel33_haus_nach_mass` | Hausbeschreibung (YAML) und Generator für Things, Items, Sitemap |
+| `kapitel34_regelsprachen` | eine Regel in Rules DSL, JavaScript, Python, Groovy, HABApp, Node-RED |
+| `kapitel35_rest` | Programme über die REST API mit `python-openhab-rest-client` |
+| `kapitel36_testsuite` | das Haus mit `openhab-test-suite` und pytest prüfen |
+| `kapitel37_labor` | Labor für Kurse: ein Haus je Gruppe, Broker-Konten, ACL, Zurücksetzen |
+| `kapitel38_praktikum` | Beispielpraktikum: Aufgaben, Musterlösungen, automatische Bewertung |
 
 ## Installation
 
@@ -46,7 +54,7 @@ Items zuerst kopieren, die Regeln ein paar Sekunden später – sonst lädt
 openHAB Regeln, deren Items es noch nicht kennt.
 
 Kapitel 7 nutzt `transform/de.map` aus `openhab_static_examples`, die Kapitel
-24 bis 29 die MQTT-Geräte und ihre openHAB-Konfiguration aus Teil IV.
+ab 24 die MQTT-Geräte und ihre openHAB-Konfiguration aus Teil IV.
 
 Für die Python-Programme:
 
@@ -59,12 +67,21 @@ pip install -r requirements.txt
 Das Prüfprogramm in Kapitel 27 liest den Zugang aus Umgebungsvariablen:
 
 ```bash
-export OPENHAB_URL=http://localhost:8080
+export OPENHAB_URL=http://localhost:8090
 export OPENHAB_TOKEN=<API-Token aus der Main UI>
 python3 kapitel27_szenarien/szenarien.py
 ```
 
-Das ESP32-Programm in Kapitel 29 ist nicht auf Hardware getestet.
+Hinweise:
+
+- Das ESP32-Programm in Kapitel 29 ist nicht auf Hardware getestet.
+- Der Tasmota-Nachbau in Kapitel 32 folgt der Tasmota-Dokumentation und
+  wurde nicht mit einem echten Gerät verglichen.
+- `kapitel37_labor/docker-compose.yml` ist eine ungetestete Vorlage.
+- `labor_einrichten.py` schreibt Passwörter nach `labor/` – dieser Ordner ist
+  in `.gitignore` eingetragen und gehört nie in ein Repository.
+- Die HABApp-Konfiguration enthält den Platzhalter `<token>`; das echte Token
+  nur lokal eintragen.
 
 ## Unterstützen
 

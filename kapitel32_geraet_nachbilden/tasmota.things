@@ -1,0 +1,18 @@
+// Kapitel 32: die nachgebildete Tasmota-Steckdose als generisches MQTT-Thing
+Thing mqtt:topic:vsh:tasmota_wz "Steckdose (Tasmota)" (mqtt:broker:vsh) [
+    availabilityTopic="tele/tasmota_wz/LWT",
+    payloadAvailable="Online", payloadNotAvailable="Offline" ] {
+    Channels:
+        Type switch : power "Schalter" [
+            stateTopic="stat/tasmota_wz/POWER",
+            commandTopic="cmnd/tasmota_wz/POWER" ]
+        Type number : leistung "Leistung" [
+            stateTopic="tele/tasmota_wz/SENSOR",
+            transformationPattern="JSONPATH:$.ENERGY.Power", unit="W" ]
+        Type number : energie "Energie" [
+            stateTopic="tele/tasmota_wz/SENSOR",
+            transformationPattern="JSONPATH:$.ENERGY.Total", unit="kWh" ]
+        Type number : spannung "Spannung" [
+            stateTopic="tele/tasmota_wz/SENSOR",
+            transformationPattern="JSONPATH:$.ENERGY.Voltage", unit="V" ]
+}

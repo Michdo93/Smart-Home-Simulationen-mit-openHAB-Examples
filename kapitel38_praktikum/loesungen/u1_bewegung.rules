@@ -1,0 +1,19 @@
+// Übung 1 (Musterlösung, gruppe1): Licht im Flur bei Bewegung,
+// 10 s nach der letzten Bewegung wieder aus
+var Timer nachlauf = null
+
+rule "U1: Licht bei Bewegung"
+when
+    Item Gruppe1_Flur_Bewegung_Bewegung changed
+then
+    nachlauf?.cancel
+    nachlauf = null
+    if (newState == ON) {
+        Gruppe1_Flur_Licht_Power.sendCommand(ON)
+    } else {
+        nachlauf = createTimer(now.plusSeconds(10), [ |
+            Gruppe1_Flur_Licht_Power.sendCommand(OFF)
+            nachlauf = null
+        ])
+    }
+end

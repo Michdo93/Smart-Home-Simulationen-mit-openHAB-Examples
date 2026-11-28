@@ -1,0 +1,9 @@
+// Kapitel 34: dieselbe Regel in mehreren Regelsprachen
+// Jede Fassung schreibt in ihr eigenes Item, damit man sie vergleichen kann.
+Group  gRS_Meldungen "Meldungen der Regelsprachen"
+String RS_Meldung_DSL    "Rules DSL [%s]"    (gRS_Meldungen)
+String RS_Meldung_JS     "JavaScript [%s]"   (gRS_Meldungen)
+String RS_Meldung_Python "Python [%s]"       (gRS_Meldungen)
+String RS_Meldung_Groovy "Groovy [%s]"       (gRS_Meldungen)
+String RS_Meldung_HABApp "HABApp [%s]"       (gRS_Meldungen)
+String RS_Meldung_NodeRED "Node-RED [%s]"    (gRS_Meldungen)

@@ -1,0 +1,6 @@
+# Kapitel 37: ein Kurs mit mehreren Gruppen, jede mit eigenem Haus
+kurs: Praktikum Smart Home
+haus: ../kapitel33_haus_nach_mass/musterhaus.yaml
+broker: localhost
+port: 1884              # Labor-Broker mit Anmeldung und ACL
+gruppen: [gruppe1, gruppe2]

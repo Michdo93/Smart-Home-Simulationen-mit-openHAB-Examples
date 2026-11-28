@@ -1,3 +1,9 @@
 paho-mqtt>=2.0
+python-openhab-rest-client>=21.4.1
+openhab-test-suite>=22.0.2
+pytest>=8.0
+pyyaml>=6.0
+# Kapitel 34 (läuft außerhalb von openHAB, eigene Umgebung empfohlen):
+# habapp>=26.11.1
 # nur für kapitel29_echte_hardware/pi_flur.py:
 # gpiozero>=2.0

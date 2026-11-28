@@ -1,0 +1,8 @@
+// Kapitel 34: Rauchalarm in der Rules DSL
+rule "Rauchalarm (Rules DSL)"
+when
+    Item MQ_Kueche_Rauchalarm changed to ON
+then
+    MQ_Diele_Licht.sendCommand(ON)
+    RS_Meldung_DSL.postUpdate("Rauchalarm um " + now.toLocalTime.withNano(0))
+end

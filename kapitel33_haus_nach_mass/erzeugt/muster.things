@@ -1,0 +1,83 @@
+// erzeugt aus der Hausbeschreibung "Wohnung Muster"
+Bridge mqtt:broker:muster "Wohnung Muster (Broker)" [
+    host="localhost", port=1883, clientID="openhab-muster"
+    ] {
+    Thing topic wz_licht "Deckenlicht" @ "Wohnzimmer" [
+        availabilityTopic="muster/wz_licht/status",
+        payloadAvailable="online", payloadNotAvailable="offline" ] {
+        Channels:
+            Type switch : power "Licht" [
+                stateTopic="muster/wz_licht/power/state",
+                commandTopic="muster/wz_licht/power/command" ]
+    }
+    Thing topic wz_stehlampe "Stehlampe" @ "Wohnzimmer" [
+        availabilityTopic="muster/wz_stehlampe/status",
+        payloadAvailable="online", payloadNotAvailable="offline" ] {
+        Channels:
+            Type dimmer : helligkeit "Helligkeit" [
+                stateTopic="muster/wz_stehlampe/helligkeit/state",
+                commandTopic="muster/wz_stehlampe/helligkeit/command",
+                min=0, max=100, step=10 ]
+    }
+    Thing topic wz_rollladen "Rollladen" @ "Wohnzimmer" [
+        availabilityTopic="muster/wz_rollladen/status",
+        payloadAvailable="online", payloadNotAvailable="offline" ] {
+        Channels:
+            Type rollershutter : position "Position" [
+                stateTopic="muster/wz_rollladen/position/state",
+                commandTopic="muster/wz_rollladen/position/command",
+                on="UP", off="DOWN", stop="STOP" ]
+    }
+    Thing topic wz_klima "Raumklima" @ "Wohnzimmer" [
+        availabilityTopic="muster/wz_klima/status",
+        payloadAvailable="online", payloadNotAvailable="offline" ] {
+        Channels:
+            Type number : temperatur "Temperatur" [
+                stateTopic="muster/wz_klima/temperatur/state",
+                unit="°C" ]
+            Type number : feuchte "Feuchte" [
+                stateTopic="muster/wz_klima/feuchte/state",
+                unit="%" ]
+    }
+    Thing topic kue_rauch "Rauchmelder" @ "Küche" [
+        availabilityTopic="muster/kue_rauch/status",
+        payloadAvailable="online", payloadNotAvailable="offline" ] {
+        Channels:
+            Type switch : alarm "Rauchalarm" [
+                stateTopic="muster/kue_rauch/alarm/state" ]
+    }
+    Thing topic kue_fenster "Fenster" @ "Küche" [
+        availabilityTopic="muster/kue_fenster/status",
+        payloadAvailable="online", payloadNotAvailable="offline" ] {
+        Channels:
+            Type contact : zustand "Fenster" [
+                stateTopic="muster/kue_fenster/zustand/state",
+                transformationPattern="MAP:vsh_fenster.map" ]
+    }
+    Thing topic kue_kaffee "Kaffeemaschine" @ "Küche" [
+        availabilityTopic="muster/kue_kaffee/status",
+        payloadAvailable="online", payloadNotAvailable="offline" ] {
+        Channels:
+            Type switch : power "Schalter" [
+                stateTopic="muster/kue_kaffee/power/state",
+                commandTopic="muster/kue_kaffee/power/command" ]
+            Type number : leistung "Leistung" [
+                stateTopic="muster/kue_kaffee/leistung/state",
+                unit="W" ]
+    }
+    Thing topic flur_bewegung "Bewegungsmelder" @ "Flur" [
+        availabilityTopic="muster/flur_bewegung/status",
+        payloadAvailable="online", payloadNotAvailable="offline" ] {
+        Channels:
+            Type switch : bewegung "Bewegung" [
+                stateTopic="muster/flur_bewegung/bewegung/state" ]
+    }
+    Thing topic flur_licht "Licht" @ "Flur" [
+        availabilityTopic="muster/flur_licht/status",
+        payloadAvailable="online", payloadNotAvailable="offline" ] {
+        Channels:
+            Type switch : power "Licht" [
+                stateTopic="muster/flur_licht/power/state",
+                commandTopic="muster/flur_licht/power/command" ]
+    }
+}
